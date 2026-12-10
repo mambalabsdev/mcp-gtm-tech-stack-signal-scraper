@@ -1,0 +1,50 @@
+{
+  "name": "mamba-gtm-tech-stack",
+  "displayName": "GTM Tech Stack Signal Enrichment",
+  "version": "1.5.1",
+  "description": "MCP server for GTM Tech Stack Signal Enrichment. Detects CRM, sequencer, and marketing automation tools from a company's public website via Apify. Clay-ready output.",
+  "author": {
+    "name": "Mamba Labs",
+    "email": "labs@mambamindsetgrowth.com",
+    "url": "https://mambabuilt.com"
+  },
+  "homepage": "https://mambabuilt.com/servers/gtm-tech-stack-signal-scraper",
+  "repository": "https://github.com/mambalabsdev/mcp-gtm-tech-stack-signal-scraper",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "gtm",
+    "tech-stack",
+    "crm",
+    "sequencer",
+    "marketing-automation",
+    "apify",
+    "clay",
+    "lead-generation"
+  ],
+  "icon": "./logo.png",
+  "documentationUrl": "https://mambabuilt.com/servers/gtm-tech-stack-signal-scraper",
+  "supportUrl": "https://github.com/mambalabsdev/mcp-gtm-tech-stack-signal-scraper/issues",
+  "userConfig": {
+    "apify_token": {
+      "type": "string",
+      "title": "Apify API token",
+      "description": "Apify API token from https://console.apify.com/account/integrations",
+      "sensitive": true,
+      "required": true
+    }
+  },
+  "mcpServers": {
+    "mamba-gtm-tech-stack": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@mambalabsdev/mcp-gtm-tech-stack-signal-scraper@1.5.1"
+      ],
+      "env": {
+        "APIFY_TOKEN": "${user_config.apify_token}"
+      }
+    }
+  }
+}
