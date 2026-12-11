@@ -6,6 +6,8 @@
 
 An MCP server that detects which go-to-market tools a company runs, straight from its public website. It wraps the Mamba Labs Tech Stack Signal Detector actor on Apify and returns a Clay-ready flat JSON row to any MCP client.
 
+![Tech Stack Signal Detector output sample](docs/screenshots/gtm-tech-stack-signal-scraper.png)
+
 ## What's Inside
 
 - [What it does](#what-it-does)
