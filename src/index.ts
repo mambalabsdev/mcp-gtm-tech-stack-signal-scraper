@@ -268,10 +268,22 @@ server.registerTool(
       .describe(
         "By default a clean detection is cached for 7 days and reused on repeat lookups, skipping the browser launch. Set true to force a fresh detection and ignore any cached result.",
       ),
+    track_changes: z
+      .boolean()
+      .optional()
+      .describe(
+        "If true, a named store in your own Apify account keeps each domain's detected tools, so a later run returns tools_added, tools_removed, and previous_check_at against the last run with the same state key. No extra charge. Default false.",
+      ),
+    state_key: z
+      .string()
+      .optional()
+      .describe(
+        "Names the tool history, so separate schedules keep separate histories. Letters, numbers, and dashes, up to 30. Default default.",
+      ),
       max_charge_usd: MAX_CHARGE_USD,
   },
   },
-  async ({ domain, company_domain, url, domains, crawl_additional_pages, technologies, skipCache, max_charge_usd }) => {
+  async ({ domain, company_domain, url, domains, crawl_additional_pages, technologies, skipCache, track_changes, state_key, max_charge_usd }) => {
     // The one guard that is NOT a divergence. Measured 2026-08-13: the actor's
     // built schema says required: [], but with no company named at all the run
     // throws "Provide input.domain (single) or input.domains (array)" and exits
@@ -295,6 +307,8 @@ server.registerTool(
     }
     if (technologies !== undefined) input.technologies = technologies;
     if (skipCache !== undefined) input.skipCache = skipCache;
+    if (track_changes !== undefined) input.track_changes = track_changes;
+    if (state_key !== undefined) input.state_key = state_key;
 
     return runActor("qyd7nNyqFPelQViBx", "Tech Stack Signal Detector", input, max_charge_usd);
   },

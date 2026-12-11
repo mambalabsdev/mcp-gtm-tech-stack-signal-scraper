@@ -73,6 +73,8 @@ Every input the tool accepts, generated from the server's own tool list.
 | `crawl_additional_pages` | boolean | no | If true, crawls up to 2 additional pages per domain (pricing, product) to improve detection coverage. Slightly increases run time. Defaults to true when omitted. |
 | `technologies` | array of `hubspot`, `salesforce`, `marketo`, `pardot`, `intercom`, `drift`, `apollo`, `outreach`, `gong`, `zoominfo` | no | Report only these tools instead of every detectable one, which is how you answer "is this company using X". Only the ten tools with a client side fingerprint are selectable; Clay, Salesloft, Instantly and Lemlist leave no trace on a website and cannot be detected from one. Detection is unchanged either way, so a filtered call costs the same and reuses the same cache. Omit for every tool. |
 | `skipCache` | boolean | no | By default a clean detection is cached for 7 days and reused on repeat lookups, skipping the browser launch. Set true to force a fresh detection and ignore any cached result. |
+| `track_changes` | boolean | no | If true, a named store in your own Apify account keeps each domain's detected tools, so a later run returns tools_added, tools_removed, and previous_check_at against the last run with the same state key. No extra charge. Default false. |
+| `state_key` | string | no | Names the tool history, so separate schedules keep separate histories. Letters, numbers, and dashes, up to 30. Default default. |
 | `max_charge_usd` | number | no | Optional spending cap for this call, in USD. The actor stops before any charge that would take the run past this amount and keeps every row already charged. |
 
 ## Output
